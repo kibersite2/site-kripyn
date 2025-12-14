@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камиль - Новогодний YouTube канал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0d2b1d 0%, #1a472a 50%, #0d2b1d 100%);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .header-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            color: #ffdd40;
+            text-shadow: 0 0 15px rgba(255, 221, 64, 0.7);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff3333, transparent);
+        }
+
+        .new-year-decoration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .new-year-decoration img {
+            height: 60px;
+            margin: 0 15px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .left-panel, .right-panel {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .info-card {
+            background: rgba(0, 20, 10, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #ffdd40;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff3333, #ffdd40, #2ecc71, #3498db);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.3;
+        }
+
+        .card-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.8rem;
+            color: #ffdd40;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title i {
+            margin-right: 10px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border-left: 5px solid #ff3333;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+            border-left-color: #ffdd40;
+        }
+
+        .link-item i {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .link-text {
+            font-size: 1.1rem;
+        }
+
+        .youtube { color: #ff3333; }
+        .donate { color: #ffdd40; }
+        .vk { color: #4c75a3; }
+        .telegram { color: #2aabee; }
+        .second-channel { color: #2ecc71; }
+
+        .info-list {
+            list-style-type: none;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list i {
+            color: #ffdd40;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .gallery {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .gallery-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2.2rem;
+            color: #ffdd40;
+            margin-bottom: 25px;
+        }
+
+        .images-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .image-box {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            border: 3px solid #ffdd40;
+        }
+
+        .image-box:hover {
+            transform: scale(1.05);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 2px solid rgba(255, 221, 64, 0.3);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .new-year-countdown {
+            background: rgba(0, 20, 10, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid #ff3333;
+        }
+
+        .countdown-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.5rem;
+            color: #ffdd40;
+            margin-bottom: 10px;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff3333;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            min-width: 70px;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #ffdd40;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .new-year-decoration img {
+                height: 40px;
+            }
+            
+            .images-container {
+                gap: 10px;
+            }
+            
+            .image-box {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Снежинки будут генерироваться через JS -->
+    <div class="container">
+        <header>
+            <div class="new-year-decoration">
+                <img src="https://img.icons8.com/color/96/000000/christmas-tree.png" alt="Новогодняя ёлка">
+                <h1 class="header-title">Камиль - YouTube Канал</h1>
+                <img src="https://img.icons8.com/color/96/000000/christmas-star.png" alt="Новогодняя звезда">
+            </div>
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Добро пожаловать на новогоднюю страницу моего канала! Здесь вы найдёте все ссылки и информацию обо мне</p>
+        </header>
+
+        <div class="new-year-countdown">
+            <div class="countdown-title">До Нового Года осталось:</div>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Дней</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Часов</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Минут</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Секунд</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="info-card">
+                    <h2 class="card-title"><i class="fas fa-link"></i> Ссылки на мои ресурсы</h2>
+                    <div class="links">
+                        <a href="https://youtube.com/channel/UCTJxlH3f5ONqjvvt0wU4kOw?si=65OlsV9eo8kWVgOU" target="_blank" class="link-item">
+                            <i class="fab fa-youtube youtube"></i>
+                            <span class="link-text">Основной YouTube канал</span>
+                        </a>
+                        <a href="https://donationalerts.com/r/gronikysin" target="_blank" class="link-item">
+                            <i class="fas fa-donate donate"></i>
+                            <span class="link-text">Поддержать на DonationAlerts</span>
+                        </a>
+                        <a href="https://vk.com/club227636188" target="_blank" class="link-item">
+                            <i class="fab fa-vk vk"></i>
+                            <span class="link-text">Группа ВКонтакте</span>
+                        </a>
+                        <a href="https://t.me/tgkanalkripyna" target="_blank" class="link-item">
+                            <i class="fab fa-telegram telegram"></i>
+                            <span class="link-text">Телеграм канал</span>
+                        </a>
+                        <a href="https://youtube.com/channel/UClo8C8oZh4WUoQXXs3-V3Qg" target="_blank" class="link-item">
+                            <i class="fab fa-youtube second-channel"></i>
+                            <span class="link-text">Второй YouTube канал</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="info-card">
+                    <h2 class="card-title"><i class="fas fa-user-circle"></i> Информация обо мне</h2>
+                    <ul class="info-list">
+                        <li><i class="fas fa-birthday-cake"></i> <strong>Год рождения:</strong> 2014</li>
+                        <li><i class="fas fa-user"></i> <strong>Имя:</strong> Камиль</li>
+                        <li><i class="fas fa-calendar-day"></i> <strong>День рождения:</strong> 19 февраля</li>
+                        <li><i class="fas fa-envelope"></i> <strong>Почта:</strong> kamilhasazanov3@gmail.com (только по поводу рекламы)</li>
+                        <li><i class="fas fa-paw"></i> <strong>Любимое животное:</strong> Собака</li>
+                        <li><i class="fas fa-utensils"></i> <strong>Любимая еда:</strong> Карбонара</li>
+                        <li><i class="fas fa-gamepad"></i> <strong>Любимая игра:</strong> Minecraft</li>
+                        <li><i class="fas fa-paint-brush"></i> <strong>Приложение для рисования:</strong> Ibis Paint</li>
+                        <li><i class="fas fa-palette"></i> <strong>Любимый цвет:</strong> Чёрный</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <h2 class="gallery-title">Мои изображения</h2>
+            <div class="images-container">
+                <div class="image-box">
+                    <img src="1.png" alt="Новогодняя тема 1">
+                </div>
+                <div class="image-box">
+                    <img src="2.png" alt="Новогодняя тема 2">
+                </div>
+                <div class="image-box">
+                    <img src="3.png" alt="Новогодняя тема 3">
+                </div>
+                <div class="image-box">
+                    <img src="4.png" alt="Новогодняя тема 4">
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Камиль - YouTube Канал. Все права защищены.</p>
+            <p>Сайт выполнен в новогоднем стиле. С Наступающим Новым Годом!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание снежинок
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Размер снежинки
+            const size = Math.random() * 10 + 5;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            
+            // Начальная позиция
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            snowflake.style.top = '-10px';
+            
+            // Прозрачность
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            document.body.appendChild(snowflake);
+            
+            // Анимация падения снежинки
+            const animationDuration = Math.random() * 10 + 10;
+            snowflake.style.transition = `transform ${animationDuration}s linear, opacity ${animationDuration}s linear`;
+            
+            // Движение снежинки
+            setTimeout(() => {
+                const endX = Math.random() * 100 - 50;
+                snowflake.style.transform = `translate(${endX}vw, 100vh) rotate(${Math.random() * 360}deg)`;
+                snowflake.style.opacity = '0';
+            }, 10);
+            
+            // Удаление снежинки после анимации
+            setTimeout(() => {
+                snowflake.remove();
+            }, animationDuration * 1000);
+        }
+        
+        // Создание снежинок каждые 100 мс
+        setInterval(createSnowflake, 100);
+        
+        // Таймер обратного отсчета до Нового Года
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const nextYear = currentYear + 1;
+            const newYear = new Date(`January 01, ${nextYear} 00:00:00`);
+            
+            const diff = newYear - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Обновление таймера каждую секунду
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Анимация для карточек при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.info-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Анимация для изображений
+            const images = document.querySelectorAll('.image-box');
+            images.forEach((img, index) => {
+                img.style.opacity = '0';
+                img.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    img.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    img.style.opacity = '1';
+                    img.style.transform = 'scale(1)';
+                }, 1000 + index * 100);
+            });
+        });
+        
+        // Добавление эффекта при наведении на ссылки
+        document.querySelectorAll('.link-item').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 5px 15px rgba(255, 221, 64, 0.5)';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
